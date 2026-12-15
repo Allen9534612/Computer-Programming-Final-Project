@@ -1,0 +1,2 @@
+WEBAPP_URL=https://script.google.com/macros/s/xxxxx/exec
+TOKEN=你自己設定的密鑰

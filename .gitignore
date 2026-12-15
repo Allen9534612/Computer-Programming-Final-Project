@@ -1,0 +1,4 @@
+bin/
+data/invoices.csv
+data/.sync_state
+config/sync_config.txt
