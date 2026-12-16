@@ -12,9 +12,9 @@ BIN_SYNC = bin/sync_to_sheets
 WIN_BIN_MAIN = bin/windows/expense_tracker.exe
 WIN_BIN_SYNC = bin/windows/sync_to_sheets.exe
 
-MAIN_SRCS = src/main.cpp lib/ExpenseTrackerApp.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp
-SYNC_SRCS = src/sync_main.cpp lib/InvoiceSyncer.cpp lib/SyncConfig.cpp lib/SyncStateStore.cpp lib/HttpClient.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp
-WIN_SYNC_SRCS = src/sync_main.cpp lib/InvoiceSyncer.cpp lib/SyncConfig.cpp lib/SyncStateStore.cpp lib/HttpClient_win.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp
+MAIN_SRCS = src/main.cpp lib/ExpenseTrackerApp.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp lib/Console.cpp
+SYNC_SRCS = src/sync_main.cpp lib/InvoiceSyncer.cpp lib/SyncConfig.cpp lib/SyncStateStore.cpp lib/HttpClient.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp lib/Console.cpp
+WIN_SYNC_SRCS = src/sync_main.cpp lib/InvoiceSyncer.cpp lib/SyncConfig.cpp lib/SyncStateStore.cpp lib/HttpClient_win.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp lib/Console.cpp
 
 all: linux
 

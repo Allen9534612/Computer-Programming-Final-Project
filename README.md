@@ -14,8 +14,9 @@ lib/SyncStateStore.*       讀寫 data/.sync_state（已同步到第幾筆資料
 lib/HttpClient.*           包裝 libcurl 的 HTTP POST/GET（Linux 版）
 lib/HttpClient_win.cpp     包裝 WinHTTP 的 HTTP POST/GET（Windows 交叉編譯版，共用 HttpClient.hpp）
 lib/InvoiceCsvFile.*       管理 data/invoices.csv：確保檔案存在、附加、讀出資料列
-lib/Invoice.*              一筆發票紀錄（日期、品項、金額）與 CSV 序列化
+lib/Invoice.*              一筆發票紀錄（品項、墊付人、日期、金額）與 CSV 序列化
 lib/CsvCodec.*             CSV 欄位逃脫/解析、金額格式化
+lib/Console.*              終端機輸入輸出：讀取並驗證使用者輸入，Windows 上另外接管 std::cout/std::cerr 以正確顯示中文
 appsscript/Code.gs         要貼到 Google 試算表 Apps Script 編輯器的程式碼
 config/                    同步設定（實際的 sync_config.txt 不會進版控）
 data/invoices.csv          產生出來的發票紀錄（執行後才會出現，不會進版控）
