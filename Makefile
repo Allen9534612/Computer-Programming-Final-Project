@@ -1,13 +1,13 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -Ilib
 CURL_CFLAGS := $(shell pkg-config --cflags libcurl)
 CURL_LIBS := $(shell pkg-config --libs libcurl)
 
 BIN_MAIN = bin/expense_tracker
 BIN_SYNC = bin/sync_to_sheets
 
-MAIN_SRCS = src/main.cpp src/ExpenseTrackerApp.cpp src/InvoiceCsvFile.cpp src/Invoice.cpp src/CsvCodec.cpp
-SYNC_SRCS = src/sync_main.cpp src/InvoiceSyncer.cpp src/SyncConfig.cpp src/SyncStateStore.cpp src/HttpClient.cpp src/InvoiceCsvFile.cpp src/Invoice.cpp src/CsvCodec.cpp
+MAIN_SRCS = src/main.cpp lib/ExpenseTrackerApp.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp
+SYNC_SRCS = src/sync_main.cpp lib/InvoiceSyncer.cpp lib/SyncConfig.cpp lib/SyncStateStore.cpp lib/HttpClient.cpp lib/InvoiceCsvFile.cpp lib/Invoice.cpp lib/CsvCodec.cpp
 
 all: linux
 

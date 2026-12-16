@@ -6,19 +6,19 @@
 
 ```
 src/main.cpp               主程式入口：建立 ExpenseTrackerApp 並執行
-src/ExpenseTrackerApp.*     CLI 選單類別：新增發票、查看紀錄、輸入驗證
-src/sync_main.cpp           同步工具入口：建立 InvoiceSyncer 並執行
-src/InvoiceSyncer.*          同步流程類別：組 JSON payload、呼叫 HttpClient、更新同步狀態
-src/SyncConfig.*             讀取 config/sync_config.txt（WEBAPP_URL、TOKEN）
-src/SyncStateStore.*         讀寫 data/.sync_state（已同步到第幾筆資料列）
-src/HttpClient.*             包裝 libcurl 的 HTTP POST/GET
-src/InvoiceCsvFile.*         管理 data/invoices.csv：確保檔案存在、附加、讀出資料列
-src/Invoice.*                 一筆發票紀錄（日期、品項、金額）與 CSV 序列化
-src/CsvCodec.*                 CSV 欄位逃脫/解析、金額格式化
-appsscript/Code.gs           要貼到 Google 試算表 Apps Script 編輯器的程式碼
-config/                       同步設定（實際的 sync_config.txt 不會進版控）
-data/invoices.csv             產生出來的發票紀錄（執行後才會出現，不會進版控）
-data/.sync_state              本機記錄已同步到試算表的筆數（不會進版控）
+src/sync_main.cpp          同步工具入口：建立 InvoiceSyncer 並執行
+lib/ExpenseTrackerApp.*    CLI 選單類別：新增發票、查看紀錄、輸入驗證
+lib/InvoiceSyncer.*        同步流程類別：組 JSON payload、呼叫 HttpClient、更新同步狀態
+lib/SyncConfig.*           讀取 config/sync_config.txt（WEBAPP_URL、TOKEN）
+lib/SyncStateStore.*       讀寫 data/.sync_state（已同步到第幾筆資料列）
+lib/HttpClient.*           包裝 libcurl 的 HTTP POST/GET
+lib/InvoiceCsvFile.*       管理 data/invoices.csv：確保檔案存在、附加、讀出資料列
+lib/Invoice.*              一筆發票紀錄（日期、品項、金額）與 CSV 序列化
+lib/CsvCodec.*             CSV 欄位逃脫/解析、金額格式化
+appsscript/Code.gs         要貼到 Google 試算表 Apps Script 編輯器的程式碼
+config/                    同步設定（實際的 sync_config.txt 不會進版控）
+data/invoices.csv          產生出來的發票紀錄（執行後才會出現，不會進版控）
+data/.sync_state           本機記錄已同步到試算表的筆數（不會進版控）
 ```
 
 ## 1. 編譯
