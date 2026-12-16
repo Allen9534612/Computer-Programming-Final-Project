@@ -3,7 +3,7 @@
 // 每次改完這個檔案，記得要「部署→管理部署作業→編輯→版本選新版本→部署」才會生效，
 // 單純在編輯器存檔不會更新已經部署的網址。
 
-var SECRET_TOKEN = "18440911"; // 要跟 config/sync_config.txt 裡的 TOKEN 一致
+var SECRET_TOKEN = "請改成你自己設定的密鑰（不要使用這段提示文字）"; // 要跟 config/sync_config.txt 裡的 TOKEN 一致
 var SHEET_NAME = "發票登記&代墊報帳紀錄"; // C++ 程式附加同步新發票用的工作表（人工在維護的真實報帳紀錄表）
 var FORM_SHEET_NAME = "表單提交";  // 別人透過網頁表單提交的資料，跟上面那張表分開存放
 

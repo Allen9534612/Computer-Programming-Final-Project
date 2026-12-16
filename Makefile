@@ -6,17 +6,22 @@ CURL_LIBS := $(shell pkg-config --libs libcurl)
 BIN_MAIN = bin/expense_tracker
 BIN_SYNC = bin/sync_to_sheets
 
-all: $(BIN_MAIN) $(BIN_SYNC)
+MAIN_SRCS = src/main.cpp src/ExpenseTrackerApp.cpp src/InvoiceCsvFile.cpp src/Invoice.cpp src/CsvCodec.cpp
+SYNC_SRCS = src/sync_main.cpp src/InvoiceSyncer.cpp src/SyncConfig.cpp src/SyncStateStore.cpp src/HttpClient.cpp src/InvoiceCsvFile.cpp src/Invoice.cpp src/CsvCodec.cpp
 
-$(BIN_MAIN): src/main.cpp src/Invoice.hpp
-	mkdir -p bin
-	$(CXX) $(CXXFLAGS) src/main.cpp -o $(BIN_MAIN)
+all: linux
 
-$(BIN_SYNC): src/sync_main.cpp src/Invoice.hpp
+linux: $(BIN_MAIN) $(BIN_SYNC)
+
+$(BIN_MAIN): $(MAIN_SRCS)
 	mkdir -p bin
-	$(CXX) $(CXXFLAGS) $(CURL_CFLAGS) src/sync_main.cpp -o $(BIN_SYNC) $(CURL_LIBS)
+	$(CXX) $(CXXFLAGS) $(MAIN_SRCS) -o $(BIN_MAIN)
+
+$(BIN_SYNC): $(SYNC_SRCS)
+	mkdir -p bin
+	$(CXX) $(CXXFLAGS) $(CURL_CFLAGS) $(SYNC_SRCS) -o $(BIN_SYNC) $(CURL_LIBS)
 
 clean:
 	rm -rf bin
 
-.PHONY: all clean
+.PHONY: all linux clean

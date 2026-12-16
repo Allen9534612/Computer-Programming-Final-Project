@@ -5,19 +5,26 @@
 ## 目錄結構
 
 ```
-src/main.cpp          主程式：輸入發票、存成 CSV、查看紀錄
-src/sync_main.cpp      同步工具：把 CSV 用 HTTP POST 送到 Apps Script
-src/Invoice.hpp         共用的資料結構與 CSV 處理函式
-appsscript/Code.gs      要貼到 Google 試算表 Apps Script 編輯器的程式碼
-config/                 同步設定（實際的 sync_config.txt 不會進版控）
-data/invoices.csv       產生出來的發票紀錄（執行後才會出現，不會進版控）
-data/.sync_state        本機記錄已同步到試算表的筆數（不會進版控）
+src/main.cpp               主程式入口：建立 ExpenseTrackerApp 並執行
+src/ExpenseTrackerApp.*     CLI 選單類別：新增發票、查看紀錄、輸入驗證
+src/sync_main.cpp           同步工具入口：建立 InvoiceSyncer 並執行
+src/InvoiceSyncer.*          同步流程類別：組 JSON payload、呼叫 HttpClient、更新同步狀態
+src/SyncConfig.*             讀取 config/sync_config.txt（WEBAPP_URL、TOKEN）
+src/SyncStateStore.*         讀寫 data/.sync_state（已同步到第幾筆資料列）
+src/HttpClient.*             包裝 libcurl 的 HTTP POST/GET
+src/InvoiceCsvFile.*         管理 data/invoices.csv：確保檔案存在、附加、讀出資料列
+src/Invoice.*                 一筆發票紀錄（日期、品項、金額）與 CSV 序列化
+src/CsvCodec.*                 CSV 欄位逃脫/解析、金額格式化
+appsscript/Code.gs           要貼到 Google 試算表 Apps Script 編輯器的程式碼
+config/                       同步設定（實際的 sync_config.txt 不會進版控）
+data/invoices.csv             產生出來的發票紀錄（執行後才會出現，不會進版控）
+data/.sync_state              本機記錄已同步到試算表的筆數（不會進版控）
 ```
 
 ## 1. 編譯
 
 ```bash
-make
+make linux
 ```
 
 會產生兩個執行檔：`bin/expense_tracker`（主程式）與 `bin/sync_to_sheets`（同步工具）。
