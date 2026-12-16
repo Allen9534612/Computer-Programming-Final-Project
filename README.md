@@ -11,7 +11,8 @@ lib/ExpenseTrackerApp.*    CLI 選單類別：新增發票、查看紀錄、輸�
 lib/InvoiceSyncer.*        同步流程類別：組 JSON payload、呼叫 HttpClient、更新同步狀態
 lib/SyncConfig.*           讀取 config/sync_config.txt（WEBAPP_URL、TOKEN）
 lib/SyncStateStore.*       讀寫 data/.sync_state（已同步到第幾筆資料列）
-lib/HttpClient.*           包裝 libcurl 的 HTTP POST/GET
+lib/HttpClient.*           包裝 libcurl 的 HTTP POST/GET（Linux 版）
+lib/HttpClient_win.cpp     包裝 WinHTTP 的 HTTP POST/GET（Windows 交叉編譯版，共用 HttpClient.hpp）
 lib/InvoiceCsvFile.*       管理 data/invoices.csv：確保檔案存在、附加、讀出資料列
 lib/Invoice.*              一筆發票紀錄（日期、品項、金額）與 CSV 序列化
 lib/CsvCodec.*             CSV 欄位逃脫/解析、金額格式化
@@ -34,6 +35,22 @@ make linux
 ```bash
 sudo apt install libcurl4-openssl-dev   # Debian/Ubuntu
 ```
+
+### 交叉編譯 Windows 版（可選）
+
+在 Linux 上先裝好 mingw-w64：
+
+```bash
+sudo apt install g++-mingw-w64-x86-64
+```
+
+然後執行：
+
+```bash
+make windows
+```
+
+會產生 `bin/windows/expense_tracker.exe` 與 `bin/windows/sync_to_sheets.exe`，兩個都加了 `-static` 系列旗標靜態連結，複製到 Windows 機器上可以直接雙擊執行，不需要額外安裝任何執行環境（也不需要 libcurl，Windows 版的同步工具改用作業系統內建的 WinHTTP）。這兩個 `.exe` 只在這台 Linux 機器上編譯、驗證過可以成功產生，實際在 Windows 上執行的行為（尤其是 `sync_to_sheets.exe` 連線 Google 試算表那段）還沒有實機測試過，請自行驗證。
 
 ## 2. 輸入發票紀錄
 

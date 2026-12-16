@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstddef>
 #include <string>
 
 // 包裝 libcurl 的 HTTP POST/GET，負責 curl_global_init/cleanup 的生命週期。
@@ -22,6 +21,4 @@ private:
     // 如果延用原本 POST 請求的 header（例如 Content-Type: application/json）去抓那個網址會失敗，
     // 必須用全新、乾淨的請求才抓得到正確內容（已實測確認）。
     bool fetchClean(const std::string& url, std::string& response) const;
-
-    static std::size_t writeCallback(char* ptr, std::size_t size, std::size_t nmemb, void* userdata);
 };

@@ -1,6 +1,16 @@
 #include "HttpClient.hpp"
 
+#include <cstddef>
+
 #include <curl/curl.h>
+
+namespace {
+std::size_t writeCallback(char* ptr, std::size_t size, std::size_t nmemb, void* userdata) {
+    auto* out = static_cast<std::string*>(userdata);
+    out->append(ptr, size * nmemb);
+    return size * nmemb;
+}
+}  // namespace
 
 HttpClient::HttpClient() {
     curl_global_init(CURL_GLOBAL_DEFAULT);
@@ -8,12 +18,6 @@ HttpClient::HttpClient() {
 
 HttpClient::~HttpClient() {
     curl_global_cleanup();
-}
-
-std::size_t HttpClient::writeCallback(char* ptr, std::size_t size, std::size_t nmemb, void* userdata) {
-    auto* out = static_cast<std::string*>(userdata);
-    out->append(ptr, size * nmemb);
-    return size * nmemb;
 }
 
 bool HttpClient::fetchClean(const std::string& url, std::string& response) const {
