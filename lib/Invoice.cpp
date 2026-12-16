@@ -4,10 +4,10 @@
 
 #include "CsvCodec.hpp"
 
-Invoice::Invoice(std::string date, std::string item, double amount)
-    : date_(std::move(date)), item_(std::move(item)), amount_(amount) {}
+Invoice::Invoice(std::string item, std::string payer, std::string date, double amount)
+    : item_(std::move(item)), payer_(std::move(payer)), date_(std::move(date)), amount_(amount) {}
 
 std::string Invoice::toCsvLine() const {
-    return CsvCodec::escape(date_) + "," + CsvCodec::escape(item_) + "," +
-           CsvCodec::formatAmount(amount_);
+    return CsvCodec::escape(item_) + "," + CsvCodec::escape(payer_) + "," +
+           CsvCodec::escape(date_) + "," + CsvCodec::formatAmount(amount_);
 }

@@ -68,10 +68,11 @@ void ExpenseTrackerApp::printMenu() const {
 void ExpenseTrackerApp::addInvoiceFlow() {
     std::cout << "\n== 新增發票紀錄 ==\n";
     std::string item = readNonEmpty("品項：");
+    std::string payer = readNonEmpty("墊付人：");
     std::string date = readDate();
     double amount = readAmount();
 
-    Invoice invoice(date, item, amount);
+    Invoice invoice(item, payer, date, amount);
     csvFile_.append(invoice);
     std::cout << "已存入 " << csvFile_.path().string() << "\n";
 }
@@ -86,13 +87,14 @@ void ExpenseTrackerApp::viewInvoicesFlow() const {
     auto rows = csvFile_.readDataRows();
     int count = 0;
     for (const auto& fields : rows) {
-        if (fields.size() < 3) {
+        if (fields.size() < 4) {
             continue;
         }
         ++count;
-        std::cout << count << ". 日期:" << fields[0]
-                   << "  品項:" << fields[1]
-                   << "  金額:" << fields[2] << "\n";
+        std::cout << count << ". 品項:" << fields[0]
+                   << "  墊付人:" << fields[1]
+                   << "  日期:" << fields[2]
+                   << "  金額:" << fields[3] << "\n";
     }
     if (count == 0) {
         std::cout << "目前還沒有任何紀錄。\n";

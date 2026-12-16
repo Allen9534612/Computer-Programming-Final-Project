@@ -28,8 +28,10 @@ function doPost(e) {
 
 // C++ 同步工具只會送「還沒同步過」的新發票（由 C++ 端本地記錄已同步筆數判斷，
 // 這張表是人工在維護的真實報帳紀錄，不能整表清空重寫，只能附加新列）。
-// 每列資料是 [日期, 品項, 金額]，分別對應到表格的 C(發票日期)、A(品項)、F(價格) 欄，
-// 其餘欄位（代墊人、登記日期以外、代墊人是否收款、項目類型、用於項目、預計報帳項目、備註）
+// 每列資料是 [品項, 墊付人, 日期, 金額]，分別對應到表格的 A(品項)、B(代墊人)、C(發票日期)、F(價格) 欄。
+// 代墊人是 CLI 自由輸入的文字，不保證跟這欄下拉選單既有的選項完全一致——不一致時儲存格只會顯示
+// 資料驗證警告小三角，值仍會正確寫入，不影響資料本身。
+// 其餘欄位（登記日期以外、代墊人是否收款、項目類型、用於項目、預計報帳項目、備註）
 // 由程式補上預設值或留白，實際分類由人工之後補。
 function handleAppendSync(e) {
   var body = JSON.parse(e.postData.contents);
@@ -51,10 +53,11 @@ function handleAppendSync(e) {
 
   var today = new Date();
   var newRows = rows.map(function (r) {
-    var date = r[0];
-    var item = r[1];
-    var amount = Number(r[2]);
-    return [item, "", date, today, false, amount];
+    var item = r[0];
+    var payer = r[1];
+    var date = r[2];
+    var amount = Number(r[3]);
+    return [item, payer, date, today, false, amount];
   });
 
   // 不用 appendRow()：它是以「整張表最後一個有任何內容的儲存格」為準，

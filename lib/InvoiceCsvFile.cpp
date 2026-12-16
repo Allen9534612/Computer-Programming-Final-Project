@@ -5,7 +5,7 @@
 
 #include "CsvCodec.hpp"
 
-const std::string InvoiceCsvFile::kHeader = "日期,品項,金額";
+const std::string InvoiceCsvFile::kHeader = "品項,墊付人,日期,金額";
 
 InvoiceCsvFile::InvoiceCsvFile(std::filesystem::path path) : path_(std::move(path)) {}
 
